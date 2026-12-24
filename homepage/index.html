@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markmodule | Import Python code from Markdown files</title>
+    <meta
+      name="description"
+      content="Turn fenced Python examples in Markdown into importable modules. Follow a two-file example and learn how Markmodule generates type stubs for an IDE."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/markmodule/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="Markmodule | Import Python code from Markdown files" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/markmodule/" />
+    <meta
+      property="og:description"
+      content="Turn fenced Python examples in Markdown into importable modules. Follow a two-file example and learn how Markmodule generates type stubs for an IDE."
+    />
+    <meta property="og:image" content="https://matthewdeanmartin.github.io/markmodule/preview.png" />
+    <meta property="og:image:alt" content="Markmodule | Import Python code from Markdown files" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "markmodule",
+        "url": "https://matthewdeanmartin.github.io/markmodule/",
+        "description": "Turn fenced Python examples in Markdown into importable modules. Follow a two-file example and learn how Markmodule generates type stubs for an IDE.",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/matthewdeanmartin/markmodule",
+        "sameAs": "https://pypi.org/project/markmodule/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("markmodule:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M13 6H5v28h8m14-28h8v28h-8M16 24l4-8 4 8" /></svg
+        >markmodule</strong
+      >
+      <nav aria-label="Project">
+        <a href="https://github.com/matthewdeanmartin/markmodule#usage">Guide</a
+        ><a href="https://github.com/matthewdeanmartin/markmodule">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Manuscript</option>
+            <option value="alt">Ocean</option>
+          </select></label
+        >
+        <div role="radiogroup" aria-label="Color mode" class="modes">
+          <label title="Follow browser preference"
+            ><input type="radio" name="mode" value="auto" aria-label="Browser preference" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M3 4h18v13H3zM12 17v4m-5 0h10" /></svg
+              >Browser</span
+            ></label
+          ><label title="Use light colors"
+            ><input type="radio" name="mode" value="light" aria-label="Light" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+                /></svg
+              >Light</span
+            ></label
+          ><label title="Use dark colors"
+            ><input type="radio" name="mode" value="dark" aria-label="Dark" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" /></svg
+              >Dark</span
+            ></label
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section>
+        <small>Markmodule &nbsp; / &nbsp; Archived experiment</small>
+        <h1>Write Markdown.<br /><em>Import Python.</em></h1>
+        <p>
+          Keep a function next to the prose that explains it. Markmodule loads fenced Python code from a
+          Markdown file so another script can call it.
+        </p>
+        <pre><code>pip install markmodule</code></pre>
+      </section>
+      <div class="book">
+        <article>
+          <small>01 · hello_module.md</small>
+          <h2>Write a function</h2>
+          <pre><code>Here is a greeting.
+
+```python
+def hello():
+    return "Hello"
+```</code></pre>
+        </article>
+        <article>
+          <small>02 · main.py</small>
+          <h2>Call it next door</h2>
+          <pre><code>import markmodule
+
+markmodule.import_md("hello_module.md")
+import hello_module
+
+print(hello_module.hello())</code></pre>
+        </article>
+      </div>
+      <section>
+        <h2>Give your editor a hint</h2>
+        <p>
+          For IDE completion, <code>markmodule.generate_side_by_side_pyi("hello_module")</code> writes a
+          type stub alongside the Markdown file.
+        </p>
+        <p>Importing a document executes code. Only use Markdown you trust.</p>
+      </section>
+    </main>
+    <footer>
+      <a href="https://pypi.org/project/markmodule/">PyPI</a
+      ><a href="https://github.com/matthewdeanmartin/markmodule/tree/main/docs">Project notes</a
+      ><a href="https://github.com/matthewdeanmartin/markmodule">GitHub</a
+      ><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const input of document.querySelectorAll("#display select, #display input")) {
+        const key = input.name || input.id;
+        if (key === "mode") input.checked = input.value === (root.dataset.mode || "auto");
+        else if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("markmodule:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>
