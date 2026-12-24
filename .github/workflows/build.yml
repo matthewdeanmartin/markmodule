@@ -8,6 +8,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The Makefile formats the whole checkout. Keep installed packages outside it.
+      UV_PROJECT_ENVIRONMENT: ../markmodule-ci-env
 
     steps:
       - uses: actions/checkout@v7.0.1
