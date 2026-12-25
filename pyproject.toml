@@ -20,9 +20,12 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "mistune<3.0.0",
+    # mistune 2 fails on Python 3.15: re.Scanner now rejects capturing groups.
+    "mistune<3.0.0; python_version < '3.15'",
+    "mistune>=3.1.4; python_version >= '3.15'",
     "mypy",
 ]
 
