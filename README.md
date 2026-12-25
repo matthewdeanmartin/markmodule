@@ -1,5 +1,7 @@
 # markmodule
 
+[Product page](https://matthewdeanmartin.github.io/markmodule/)
+
 Import python from markdown files.
 
 [![tests](https://github.com/matthewdeanmartin/markmodule/actions/workflows/build.yml/badge.svg)

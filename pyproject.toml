@@ -30,6 +30,8 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://github.com/matthewdeanmartin/markmodule#readme"
+Homepage = "https://matthewdeanmartin.github.io/markmodule/"
 "Bug Tracker" = "https://github.com/matthewdeanmartin/markmodule/issues"
 "Change Log" = "https://github.com/matthewdeanmartin/markmodule/blob/main/CHANGELOG.md"
 
