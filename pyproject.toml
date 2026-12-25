@@ -177,3 +177,16 @@ ignore_missing_imports = true
 
 [tool.uv.pip]
 universal = true
+
+# kaclm drives the release workflows: prepare_release.yml, then the draft release.
+[tool.changelogmanager.versioning]
+scheme = "semver"
+
+[tool.changelogmanager.validation]
+enforce_preamble = true
+format = "auto"
+
+[[tool.changelogmanager.components]]
+name = "default"
+changelog = "CHANGELOG.md"
+version_files = ["pyproject.toml"]
