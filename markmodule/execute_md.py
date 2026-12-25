@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-import io
-from encodings import utf_8
 import codecs
+import io
 from codecs import CodecInfo
+from encodings import utf_8
+
 from typing_extensions import Buffer
 
 
@@ -14,7 +15,7 @@ def decode(input_bytes, errors="strict"):
     Extract all fenced Python code blocks (```python ... ```) from text.
     Returns concatenated code without fences.
     """
-    text = input_bytes.decode("utf-8", errors=errors)
+    text = bytes(input_bytes).decode("utf-8", errors=errors)
     lines = text.splitlines()
 
     inside = False

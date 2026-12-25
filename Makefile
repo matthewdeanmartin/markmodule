@@ -24,7 +24,7 @@ isort:
 
 black:  isort 
 	@echo "Formatting code"
-	$(VENV) black . --exclude .virtualenv
+	$(VENV) black .
 
 pre-commit:  isort black
 	@echo "Pre-commit checks"
