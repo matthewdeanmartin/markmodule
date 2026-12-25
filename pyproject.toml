@@ -146,6 +146,7 @@ include = [
     "markmodule/**/*.py",
     "markmodule/py.typed",
     "/README.md", "LICENSE",
+    "markmodule/aaaaa_exec_markdown.pth",
 ]
 
 exclude = [
