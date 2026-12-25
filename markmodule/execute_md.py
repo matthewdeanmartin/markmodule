@@ -1,4 +1,5 @@
-# In some site-packages module you register a codec:
+"""Codec that lets Python run a Markdown file by executing its fenced Python blocks."""
+
 from __future__ import annotations
 
 import io
@@ -40,6 +41,8 @@ def decode(input_bytes, errors="strict"):
 
 
 class IncrementalDecoder(codecs.BufferedIncrementalDecoder):
+    """Hold input until the end, since a fence can span chunks."""
+
     def _buffer_decode(  # pragma: no cover
         self,
         input: Buffer,
@@ -49,9 +52,7 @@ class IncrementalDecoder(codecs.BufferedIncrementalDecoder):
 
         if final:
             return decode(input, errors)
-        else:
-
-            return "", 0
+        return "", 0
 
 
 class StreamReader(utf_8.StreamReader):
@@ -76,6 +77,7 @@ class StreamReader(utf_8.StreamReader):
 
 
 def markdown_search(name: str) -> CodecInfo | None:
+    """Return the codec when Python looks up the name "markdown"."""
     if name != "markdown":
         return None
 
@@ -97,6 +99,7 @@ def markdown_search(name: str) -> CodecInfo | None:
 
 
 def register():
+    """Make "markdown" available as a source encoding."""
     codecs.register(markdown_search)
 
 

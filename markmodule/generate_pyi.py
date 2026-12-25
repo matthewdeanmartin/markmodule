@@ -7,7 +7,6 @@ import os
 import subprocess
 import sys
 import tempfile
-from typing import Optional
 
 from markmodule.import_string import parse_code_out_of_markdown
 
