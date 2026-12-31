@@ -131,7 +131,7 @@
     </header>
     <main id="main">
       <section>
-        <small>Markmodule &nbsp; / &nbsp; Archived experiment</small>
+        <small>Markmodule &nbsp; / &nbsp; Party trick</small>
         <h1>Write Markdown.<br /><em>Import Python.</em></h1>
         <p>
           Keep a function next to the prose that explains it. Markmodule loads fenced Python code from a
@@ -141,7 +141,7 @@
       </section>
       <div class="book">
         <article>
-          <small>01 · hello_module.md</small>
+          <small>01 · hello_module.py.md</small>
           <h2>Write a function</h2>
           <pre><code>Here is a greeting.
 
@@ -155,7 +155,7 @@ def hello():
           <h2>Call it next door</h2>
           <pre><code>import markmodule
 
-markmodule.import_md("hello_module.md")
+markmodule.import_md("hello_module.py.md")
 import hello_module
 
 print(hello_module.hello())</code></pre>
@@ -165,7 +165,7 @@ print(hello_module.hello())</code></pre>
         <h2>Give your editor a hint</h2>
         <p>
           For IDE completion, <code>markmodule.generate_side_by_side_pyi("hello_module")</code> writes a
-          type stub alongside the Markdown file.
+          type stub alongside the Markdown file. It needs <code>pip install markmodule[stubs]</code>.
         </p>
         <p>Importing a document executes code. Only use Markdown you trust.</p>
       </section>

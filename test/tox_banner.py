@@ -1,11 +1,11 @@
 import platform
 
-import mistune
+import markmodule
 
 print(
     "{} {}; markmodule {}".format(
         platform.python_implementation(),
         platform.python_version(),
-        mistune.__version__,
+        markmodule.__file__,
     )
 )

@@ -14,15 +14,13 @@ Import python from markdown files.
 ](https://pypi.org/project/markmodule/)
 
 
-## Archived
+This is a party trick. Markdown is a middle area between jupyter notebooks and .py files.
 
-This is more of a novelty than anything. Markdown is a middle area between jupyter notebooks and .py files.
-
-Maybe I'll unarchive it again someday if I get interested in that sort of "literate" programming again.
+Importing or running a document executes its code. Only do it with markdown you trust.
 
 ## Usage
 
-In a file named `hello_module.md` define a function. I'm escaping the fence, use a real three-tick fence.
+In a file named `hello_module.py.md` define a function. I'm escaping the fence, use a real three-tick fence.
 
 ```markdown
 Here is a function
@@ -33,13 +31,14 @@ def hello() -> str:
 ``(`) 
 ```
 
-Generate a type stub and import using the usual syntax. `generate_side_by_side_pyi` will write a `.pyi` file to the file system and enable IDEs type hinting to work.
+Only `.py.md` files can be imported. A plain `.md` can't, or `import README` would run every example in your readme.
+
+Import using the usual syntax. The finder has to go first in `sys.meta_path` for packages (`__init__.py.md`) to work.
 
 ```python
 import sys
 import markmodule
-markmodule.generate_side_by_side_pyi("hello_module")
-sys.meta_path.append(markmodule.MdFinder())
+sys.meta_path.insert(0, markmodule.MdFinder())
 import hello_module
 print(hello_module.hello())
 ```
@@ -47,10 +46,43 @@ print(hello_module.hello())
 Import with path to file.
 ```python
 import markmodule
-markmodule.import_md("hello_module.md")
+markmodule.import_md("hello_module.py.md")
 import hello_module
 print(hello_module.hello())
 ```
+
+Tracebacks, debuggers and `inspect.getsource` show the right line of the markdown file.
+
+### Which blocks count
+
+Fences marked `python`, `python3` or `py`. Add `no-import` to leave one out, for example code that shouldn't run:
+
+```markdown
+``(`)python no-import
+launch_missiles()
+``(`)
+```
+
+### Type stubs
+
+`generate_side_by_side_pyi` writes a `.pyi` file next to the markdown, so that type hints work in IDEs. It uses mypy:
+`pip install markmodule[stubs]`.
+
+```python
+import markmodule
+markmodule.generate_side_by_side_pyi("hello_module")
+```
+
+### Run a markdown file
+
+Start any `.md` file with this heading, which python reads as an encoding:
+
+```markdown
+# coding: markdown
+```
+
+Then `python file.md` runs it. This works because installing markmodule adds a `.pth` file that registers the encoding
+each time python starts.
 
 ## Markdown is a hammer, everything is a nail
 
@@ -69,7 +101,9 @@ The do-everything-with-markdown ecosystem is surprisingly robust.
 
 - 0.1.0 - Basic idea.
 - 0.2.0 - Updates to readme
-- 0.3.0 - Generates pyi and you can use `import` syntax 
+- 0.3.0 - Generates pyi and you can use `import` syntax
+
+See [CHANGELOG.md](https://github.com/matthewdeanmartin/markmodule/blob/main/CHANGELOG.md) for the rest.
 
 ## Documentation
 

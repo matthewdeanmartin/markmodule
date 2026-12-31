@@ -63,7 +63,6 @@ repos:
         rev: v0.14.3
         hooks:
             -   id: ruff
-                exclude: ^dead_code/
                 args: [
                     "--config",
                     "pyproject.toml",
