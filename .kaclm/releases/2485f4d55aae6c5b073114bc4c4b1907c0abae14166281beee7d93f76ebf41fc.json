@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tag": "v1.0.0",
+  "version": "1.0.0",
+  "base_sha": "1cb420f1152c9ea0d0222137dbddc626b4afe131",
+  "component": "default",
+  "repository": "matthewdeanmartin/markmodule",
+  "release_id": null,
+  "tag_sha": "",
+  "changelog": "CHANGELOG.md",
+  "version_files": [
+    "pyproject.toml",
+    "uv.lock"
+  ]
+}
